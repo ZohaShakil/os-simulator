@@ -19,7 +19,7 @@ export function srtf(processes) {
       pid = ready[0].pid;
     }
 
-    // same process lagataar chale to block ko extend karo
+    // If the same process runs continuously, extend the existing block
     const last = gantt[gantt.length - 1];
     if (last && last.pid === pid) last.end = time + 1;
     else gantt.push({ pid, start: time, end: time + 1 });

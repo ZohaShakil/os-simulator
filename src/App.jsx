@@ -28,7 +28,7 @@ export default function App() {
   const [algo, setAlgo] = useState('FCFS');
   const [quantum, setQuantum] = useState(2);
   const [processes, setProcesses] = useState(initial);
-  const [counter, setCounter] = useState(5); // agla PID number
+  const [counter, setCounter] = useState(5);
 
   const addProcess = () => {
     setProcesses([
@@ -41,7 +41,6 @@ export default function App() {
   const deleteProcess = (pid) =>
     setProcesses(processes.filter((p) => p.pid !== pid));
 
-  // field badalne par validation: arrival >= 0, burst >= 1
   const updateProcess = (pid, field, raw) => {
     let value = Number(raw);
     if (field === 'arrival') value = Math.max(0, value);
@@ -54,98 +53,122 @@ export default function App() {
   const { gantt, results, averages } = algorithms[algo](processes, quantum);
 
   return (
-    <div style={{ padding: '2rem', fontFamily: 'sans-serif' }}>
-      <h1>OS Simulator</h1>
-
-      <div style={{ margin: '12px 0' }}>
-        <button onClick={() => setTab('cpu')} disabled={tab === 'cpu'}>
-          CPU Scheduling
-        </button>
-        <button
-          onClick={() => setTab('banker')}
-          disabled={tab === 'banker'}
-          style={{ marginLeft: 8 }}
-        >
-          Banker's Algorithm
-        </button>
+    <>
+      <div className="header">
+        <h1>OS Simulator</h1>
+        <p>CPU Scheduling and Banker's Algorithm</p>
       </div>
 
-      {tab === 'banker' ? (
-        <BankerModule />
-      ) : (
-        <>
-          <h3>Processes</h3>
-          <table border="1" cellPadding="6">
-            <thead>
-              <tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr>
-            </thead>
-            <tbody>
-              {processes.map((p) => (
-                <tr key={p.pid}>
-                  <td>{p.pid}</td>
-                  {['arrival', 'burst', 'priority'].map((field) => (
-                    <td key={field}>
-                      <input
-                        type="number"
-                        value={p[field]}
-                        onChange={(e) => updateProcess(p.pid, field, e.target.value)}
-                        style={{ width: 60 }}
-                      />
-                    </td>
+      <div className="container">
+        <div className="tabs">
+          <button
+            className={`tab ${tab === 'cpu' ? 'active' : ''}`}
+            onClick={() => setTab('cpu')}
+          >
+            CPU Scheduling
+          </button>
+          <button
+            className={`tab ${tab === 'banker' ? 'active' : ''}`}
+            onClick={() => setTab('banker')}
+          >
+            Banker's Algorithm
+          </button>
+        </div>
+
+        {tab === 'banker' ? (
+          <div className="card">
+            <BankerModule />
+          </div>
+        ) : (
+          <>
+            <div className="card">
+              <h3>Processes</h3>
+              <table>
+                <thead>
+                  <tr><th>PID</th><th>Arrival</th><th>Burst</th><th>Priority</th><th></th></tr>
+                </thead>
+                <tbody>
+                  {processes.map((p) => (
+                    <tr key={p.pid}>
+                      <td><strong>{p.pid}</strong></td>
+                      {['arrival', 'burst', 'priority'].map((field) => (
+                        <td key={field}>
+                          <input
+                            type="number"
+                            value={p[field]}
+                            onChange={(e) => updateProcess(p.pid, field, e.target.value)}
+                            style={{ width: 70 }}
+                          />
+                        </td>
+                      ))}
+                      <td>
+                        <button className="danger" onClick={() => deleteProcess(p.pid)}>
+                          Delete
+                        </button>
+                      </td>
+                    </tr>
                   ))}
-                  <td>
-                    <button onClick={() => deleteProcess(p.pid)}>Delete</button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <button onClick={addProcess} style={{ marginTop: 8 }}>+ Add Process</button>
+                </tbody>
+              </table>
+              <button onClick={addProcess} style={{ marginTop: 12 }}>+ Add Process</button>
+            </div>
 
-          <h3>Algorithm</h3>
-          <select value={algo} onChange={(e) => setAlgo(e.target.value)}>
-            {Object.keys(algorithms).map((name) => (
-              <option key={name} value={name}>{name}</option>
-            ))}
-          </select>
+            <div className="card">
+              <div className="toolbar">
+                <h3 style={{ margin: 0 }}>Algorithm</h3>
+                <select value={algo} onChange={(e) => setAlgo(e.target.value)}>
+                  {Object.keys(algorithms).map((name) => (
+                    <option key={name} value={name}>{name}</option>
+                  ))}
+                </select>
+                {algo === 'Round Robin' && (
+                  <label>
+                    Quantum:{' '}
+                    <input
+                      type="number"
+                      min="1"
+                      value={quantum}
+                      onChange={(e) => setQuantum(Math.max(1, Number(e.target.value)))}
+                      style={{ width: 70 }}
+                    />
+                  </label>
+                )}
+              </div>
 
-          {algo === 'Round Robin' && (
-            <label style={{ marginLeft: 12 }}>
-              Quantum:{' '}
-              <input
-                type="number"
-                min="1"
-                value={quantum}
-                onChange={(e) => setQuantum(Math.max(1, Number(e.target.value)))}
-                style={{ width: 60 }}
-              />
-            </label>
-          )}
+              <h4>Gantt Chart</h4>
+              <GanttChart gantt={gantt} />
+            </div>
 
-          <GanttChart gantt={gantt} />
+            <div className="card">
+              <h3>Results</h3>
+              <table>
+                <thead>
+                  <tr><th>PID</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr>
+                </thead>
+                <tbody>
+                  {results.map((r) => (
+                    <tr key={r.pid}>
+                      <td><strong>{r.pid}</strong></td><td>{r.arrival}</td><td>{r.burst}</td>
+                      <td>{r.completion}</td><td>{r.turnaround}</td>
+                      <td>{r.waiting}</td><td>{r.response}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
 
-          <table border="1" cellPadding="6">
-            <thead>
-              <tr><th>PID</th><th>AT</th><th>BT</th><th>CT</th><th>TAT</th><th>WT</th><th>RT</th></tr>
-            </thead>
-            <tbody>
-              {results.map((r) => (
-                <tr key={r.pid}>
-                  <td>{r.pid}</td><td>{r.arrival}</td><td>{r.burst}</td>
-                  <td>{r.completion}</td><td>{r.turnaround}</td>
-                  <td>{r.waiting}</td><td>{r.response}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+              <div className="stats">
+                <div className="stat"><span>Avg Waiting</span><strong>{averages.waiting.toFixed(2)}</strong></div>
+                <div className="stat"><span>Avg Turnaround</span><strong>{averages.turnaround.toFixed(2)}</strong></div>
+                <div className="stat"><span>Avg Response</span><strong>{averages.response.toFixed(2)}</strong></div>
+              </div>
+            </div>
 
-          <p>
-            Avg WT: {averages.waiting.toFixed(2)} | Avg TAT: {averages.turnaround.toFixed(2)} | Avg RT: {averages.response.toFixed(2)}
-          </p>
-          <ComparisonChart processes={processes} quantum={quantum} />
-        </>
-        
-      )}
-    </div>
+            <div className="card">
+              <ComparisonChart processes={processes} quantum={quantum} />
+            </div>
+          </>
+        )}
+      </div>
+    </>
   );
 }

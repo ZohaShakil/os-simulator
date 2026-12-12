@@ -6,7 +6,7 @@ export function roundRobin(processes, quantum = 2) {
   const gantt = [];
   const queue = [];
   let time = 0;
-  let next = 0; // sorted ka agla process jo abhi queue mein nahi gaya
+  let next = 0; // The next process in sorted order that has not entered the queue yet
 
   const enqueueArrived = () => {
     while (next < sorted.length && sorted[next].arrival <= time) {
@@ -19,7 +19,7 @@ export function roundRobin(processes, quantum = 2) {
 
   while (queue.length || next < sorted.length) {
     if (!queue.length) {
-      // CPU idle, agle process ka intezar
+      // CPU is idle and waiting for the next process
       const t = sorted[next].arrival;
       gantt.push({ pid: 'Idle', start: time, end: t });
       time = t;
@@ -33,7 +33,7 @@ export function roundRobin(processes, quantum = 2) {
     time += run;
     remaining[pid] -= run;
 
-    // pehle naye aane wale queue mein, phir adhura process wapas
+    // First add newly arrived processes to the queue, then add the unfinished process again
     enqueueArrived();
     if (remaining[pid] > 0) queue.push(pid);
   }

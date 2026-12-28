@@ -76,9 +76,7 @@ export default function App() {
         </div>
 
         {tab === 'banker' ? (
-          <div className="card">
-            <BankerModule />
-          </div>
+          <BankerModule />
         ) : (
           <>
             <div className="card">

@@ -125,3 +125,91 @@ button.danger:hover { background: #fecaca; }
 .stat strong { font-size: 1.6rem; color: var(--primary-dark); }
 
 .toolbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+/* Banker's page */
+.hint { color: var(--muted); font-size: 0.9rem; margin: 4px 0; }
+.warn { color: var(--danger); font-weight: 600; }
+
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.tile {
+  background: var(--card); border-radius: 14px; padding: 16px 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06); border-top: 4px solid var(--primary);
+}
+.tile span { display: block; font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.tile strong { font-size: 1.8rem; }
+.tile.ok { border-top-color: #16a34a; background: #f0fdf4; }
+.tile.ok strong { color: #166534; }
+.tile.no { border-top-color: #dc2626; background: #fef2f2; }
+.tile.no strong { color: #991b1b; }
+
+.panel {
+  background: var(--card); border-radius: 16px; padding: 22px 26px;
+  margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+.panel-head { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.panel-head h3 { margin: 0; }
+.badge {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--primary); color: #fff;
+  display: flex; align-items: center; justify-content: center; font-weight: 700;
+}
+
+.matrices { display: flex; flex-wrap: wrap; gap: 28px; }
+.matrix h4 { margin: 0; color: var(--text); }
+.matrix table { margin-top: 8px; }
+.matrix th { background: transparent; text-align: center; font-size: 1rem; text-transform: none; }
+.matrix td { text-align: center; }
+.cell { width: 56px; text-align: center; }
+.cell.bad { border-color: var(--danger); background: #fee2e2; }
+td.heat { font-weight: 700; border-radius: 6px; min-width: 52px; }
+
+button.secondary { background: #eef2ff; color: var(--primary-dark); }
+button.secondary:hover { background: #e0e7ff; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.banner { border-radius: 14px; padding: 18px 22px; margin: 4px 0 18px; }
+.banner p { margin: 6px 0 0; }
+.banner-title { font-weight: 800; letter-spacing: 0.06em; }
+.banner.safe { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.banner.unsafe { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.seq { margin-top: 10px; display: flex; flex-wrap: wrap; align-items: center; row-gap: 8px; }
+.pill {
+  display: inline-block; background: #166534; color: #fff;
+  padding: 6px 16px; border-radius: 999px; font-weight: 700;
+}
+.arrow { margin: 0 10px; font-weight: 700; }
+
+.ptiles { display: flex; flex-wrap: wrap; gap: 12px; }
+.ptile {
+  min-width: 110px; padding: 12px 16px; border-radius: 12px; text-align: center;
+  background: #f1f5f9; border: 2px solid var(--border); transition: all 0.25s;
+}
+.ptile strong { display: block; font-size: 1.2rem; }
+.ptile span { font-size: 0.8rem; color: var(--muted); }
+.ptile.done { background: #dcfce7; border-color: #22c55e; }
+.ptile.done span { color: #166534; font-weight: 600; }
+.ptile.stuck { background: #fee2e2; border-color: #ef4444; }
+.ptile.stuck span { color: #991b1b; font-weight: 600; }
+
+.rchips { display: inline-flex; gap: 4px; vertical-align: middle; margin: 0 4px; }
+.rchip {
+  display: inline-block; color: #fff; font-size: 0.8rem; font-weight: 700;
+  padding: 2px 9px; border-radius: 999px;
+}
+
+.timeline { display: flex; flex-direction: column; gap: 10px; }
+.tstep {
+  display: flex; gap: 14px; padding: 14px 16px; border-radius: 12px;
+  background: #f8fafc; border: 1px solid var(--border);
+}
+.tstep.current { background: #fef3c7; border-color: #f59e0b; }
+.tnum {
+  flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--primary);
+  color: #fff; font-weight: 700; display: flex; align-items: center; justify-content: center;
+}
+.tname { font-weight: 700; margin-bottom: 4px; }
+.tline { margin: 4px 0; font-size: 0.95rem; }
+
+.req { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+
+@media (max-width: 700px) {
+  .tiles { grid-template-columns: repeat(2, 1fr); }
+}
